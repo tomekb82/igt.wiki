@@ -1,4 +1,7 @@
 http://www.baeldung.com/dozer
+
+https://github.com/eugenp/tutorials/blob/master/dozer/src/test/java/com/baeldung/dozer/DozerIntegrationTest.java
+
 ```
 <dependency>
     <groupId>net.sf.dozer</groupId>
