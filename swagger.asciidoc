@@ -1,5 +1,7 @@
 https://dzone.com/articles/swagger-make-developers-love
 
+http://localhost:8080/swagger-ui.html
+
 ```
 <!--SWAGGER -->
 		<dependency>
