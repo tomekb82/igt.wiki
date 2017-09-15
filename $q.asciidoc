@@ -91,6 +91,40 @@ angular
   .config(config)
   .component('stuffComponent', stuffComponent);
 ```
+### $q.when() / $q.resolve() 
+
+Use $q.when() or $q.resolve() (they are identical, $q.resolve() is an alias for $q.when()  when you want to immediately resolve a promise from a non-promise Object, for example:
+```
+$q.when(123).then(res => {
+  // 123
+  console.log(res);
+});
+
+$q.resolve(123).then(res => {
+  // 123
+  console.log(res);
+});
+```
+### $q.all() 
+
+```
+let promiseOne = $http.get('/api/todos');
+let promiseTwo = $http.get('/api/comments');
+
+// Array of Promises
+$q.all([promiseOne, promiseTwo]).then(data => {
+  console.log('Both promises have resolved', data);
+});
+
+// Object hash of Promises
+// this is ES2015 shorthand for { promiseOne: promiseOne, promiseTwo: promiseTwo }
+$q.all({
+    promiseOne,
+    promiseTwo
+  }).then(data => {
+  console.log('Both promises have resolved', data);
+});
+```
 
 ### other
 
