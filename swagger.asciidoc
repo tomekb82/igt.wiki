@@ -1,1 +1,62 @@
 https://dzone.com/articles/swagger-make-developers-love
+
+```
+<!--SWAGGER -->
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger2</artifactId>
+			<version>2.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger-ui</artifactId>
+			<version>2.6.1</version>
+			<scope>compile</scope>
+		</dependency>
+```
+
+```
+@Configuration
+@EnableSwagger2
+public class SwaggerConfig {
+
+    @Bean
+    public Docket SwaggerApi() {
+        return new Docket(DocumentationType.SWAGGER_2)
+                .groupName("codecouple-api")
+                .apiInfo(apiInfo())
+                .select()
+                .apis(RequestHandlerSelectors.basePackage("com.example.demo.controller"))
+                .paths(getSwaggerPaths())
+                .build()
+                .globalResponseMessage(RequestMethod.GET,
+                        Arrays.asList(new ResponseMessageBuilder()
+                                .code(500)
+                                .message("500 message")
+                                .responseModel(new ModelRef("Error"))
+                                .build()));
+    }
+
+    private ApiInfo apiInfo() {
+        return new ApiInfoBuilder()
+                .title("Spring Demo with Swagger")
+                .description("Spring Demo with Swagger")
+                .contact(new Contact("TB",
+                        "http://",
+                        "email@here.pl"))
+                .license("License name here")
+                .licenseUrl("URL to license")
+                .version("1.0.1")
+                .build();
+    }
+
+    private Predicate<String> getSwaggerPaths() {
+        return or(
+                regex("/albums.*"),
+                regex("/test.*"));
+    }
+
+
+}
+
+```
