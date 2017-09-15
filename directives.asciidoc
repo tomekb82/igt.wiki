@@ -13,3 +13,18 @@ app.directive('someDirective', function () {
 ```
 
 - **bindToController** - when set to true in a directive with isolated scope that uses controllerAs, the component’s properties are bound to the controller rather than to the scope.
+```
+app.directive('someDirective', function () {
+  return {
+    scope: {
+      name: '='
+    },
+    controller: function () {
+      this.name = 'Pascal';
+    },
+    controllerAs: 'ctrl',
+    bindToController: true,
+    template: '<div>{{ctrl.name}}</div>'
+  };
+});
+```
