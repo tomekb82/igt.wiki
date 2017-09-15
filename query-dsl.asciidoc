@@ -1,5 +1,7 @@
 http://www.baeldung.com/querydsl-with-jpa-tutorial
 
+https://github.com/eugenp/tutorials/tree/master/querydsl
+
 http://blog.mysema.com/2010/07/querying-hibernate-with-querydsl.html
 
 ```
