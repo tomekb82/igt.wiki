@@ -1,0 +1,7 @@
+Getting Started
+
+To make sure your LESS code compiles correctly, throw the following code into the head of your HTML.
+```	
+<link rel="stylesheet/less" href="style.less" type="text/css" />
+<script src="http://lesscss.googlecode.com/files/less-1.0.21.min.js"></script>
+```
