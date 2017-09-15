@@ -1,7 +1,27 @@
-Getting Started
+### Getting Started
 
 To make sure your LESS code compiles correctly, throw the following code into the head of your HTML.
 ```	
 <link rel="stylesheet/less" href="style.less" type="text/css" />
 <script src="http://lesscss.googlecode.com/files/less-1.0.21.min.js"></script>
+```
+
+### variables
+
+To set a variable in LESS, use the @ symbol:
+```
+@primaryColor: #383939;
+@secondaryColor: #66bbe3;
+
+background-color: @primaryColor;
+color: @secondaryColor;
+```
+### Operations
+
+```
+@boxHeight: 200px;
+@boxWidth: @boxHeight *
+
+height: @boxHeight;
+width: @boxWidth;
 ```
