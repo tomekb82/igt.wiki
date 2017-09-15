@@ -1,1 +1,110 @@
 http://www.baeldung.com/querydsl-with-jpa-tutorial
+
+```
+<!-- query dsl -->
+		<dependency>
+			<groupId>com.querydsl</groupId>
+			<artifactId>querydsl-apt</artifactId>
+			<version>${querydsl.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.querydsl</groupId>
+			<artifactId>querydsl-jpa</artifactId>
+			<version>${querydsl.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-log4j12</artifactId>
+			<version>1.6.1</version>
+		</dependency>
+
+<plugin>
+				<groupId>com.mysema.maven</groupId>
+				<artifactId>apt-maven-plugin</artifactId>
+				<version>1.1.3</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>process</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>target/generated-sources</outputDirectory>
+							<processor>com.querydsl.apt.jpa.JPAAnnotationProcessor</processor>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+```
+
+```
+@Repository
+public class PersonDaoImpl implements PersonDao {
+
+    @PersistenceContext
+    private EntityManager em;
+
+    @Override
+    public Person save(final Person person) {
+        em.persist(person);
+        return person;
+    }
+
+    @Override
+    public List<Person> findPersonsByFirstnameQueryDSL(final String firstname) {
+        final JPAQuery<Person> query = new JPAQuery<>(em);
+        final QPerson person = QPerson.person;
+
+        return query
+                .from(person)
+                .where(person.firstname.eq(firstname))
+                .fetch();
+    }
+
+    @Override
+    public List<Person> findPersonsByFirstnameAndSurnameQueryDSL(final String firstname, final String surname) {
+        final JPAQuery<Person> query = new JPAQuery<>(em);
+        final QPerson person = QPerson.person;
+
+        return query
+                .from(person)
+                .where(person.firstname.eq(firstname)
+                        .and(person.surname.eq(surname)))
+                .fetch();
+    }
+
+    @Override
+    public List<Person> findPersonsByFirstnameInDescendingOrderQueryDSL(final String firstname) {
+        final JPAQuery<Person> query = new JPAQuery<>(em);
+        final QPerson person = QPerson.person;
+
+        return query
+                .from(person)
+                .where(person.firstname.eq(firstname))
+                .orderBy(person.surname.desc())
+                .fetch();
+    }
+
+    @Override
+    public int findMaxAge() {
+        final JPAQuery<Person> query = new JPAQuery<>(em);
+        final QPerson person = QPerson.person;
+
+        return query
+                .from(person)
+                .select(person.age.max())
+                .fetchFirst();
+    }
+
+    @Override
+    public Map<String, Integer> findMaxAgeByName() {
+        final JPAQuery<Person> query = new JPAQuery<>(em);
+        final QPerson person = QPerson.person;
+
+        return query
+                .from(person)
+                .transform(GroupBy.groupBy(person.firstname).as(GroupBy.max(person.age)));
+    }
+```
