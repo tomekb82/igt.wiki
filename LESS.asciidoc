@@ -25,3 +25,44 @@ color: @secondaryColor;
 height: @boxHeight;
 width: @boxWidth;
 ```
+
+### mixin
+
+```
+.roundedCorners (@radius: 12px) {
+	-moz-border-radius: @radius;
+	-webkit-border-radius: @radius;
+	border-radius: @radius;
+}
+
+#box {
+	background-color: @primaryColor;
+	.roundedCorners(20px);
+}
+```
+
+### nested rules
+```
+#box {
+	
+	a {
+		background-color: @primaryColor;
+		color: #fff;
+		display: block;
+		
+		height: @boxHeight;
+		width: @boxWidth;
+		line-height: @boxHeight;
+	}
+	
+	a:hover {
+		background: @secondaryColor;
+		.transition;
+	}
+		
+	p {
+		font-size: 50px;
+		font-family: helvetica, arial, sans-serif;
+	}
+}
+```
