@@ -27,3 +27,17 @@ promise.then(function(greeting) {
   alert('Got notification: ' + update);
 });
 ```
+
+```
+let promise = $q((resolve, reject) => {
+  if (/* some async task is all good */) {
+    resolve('Success!');
+  } else {
+    reject('Oops... something went wrong');
+  }
+});
+
+promise.then(data => {
+  console.log(data);
+});
+```
