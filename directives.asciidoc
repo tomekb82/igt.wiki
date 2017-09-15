@@ -1,0 +1,15 @@
+- This is a directive with an isolated scope that defines how its scope properties are bound.
+
+```
+app.directive('someDirective', function () {
+  return {
+    scope: {
+      oneWay: '@',
+      twoWay: '=',
+      expr: '&'
+    }
+  };
+});
+```
+
+- **bindToController**
