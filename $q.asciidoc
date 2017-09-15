@@ -19,6 +19,61 @@ angular
   .module('app')
   .service('MyService', MyService);
 ```
+### controller
+```
+const stuffComponent = {
+  template: `
+    <div>
+      {{ $ctrl.stuff }}
+    </div>
+  `,
+  controller(MyService) {
+    this.stuff = [];
+    MyService.getSomething()
+      .then(data => this.stuff.unshift(data));
+  }
+};
+
+angular
+  .module('app')
+  .component('stuffComponent', stuffComponent);
+```
+
+### routing
+```
+const stuffComponent = {
+  bindings: {
+    stuff: '<'
+  },
+  template: `
+    <div>
+      {{ $ctrl.stuff }}
+    </div>
+  `,
+  controller(MyService) {
+    // your stuff already available
+    console.log(this.stuff);
+  }
+};
+
+const config = $stateProvider => {
+  $stateProvider
+    .state('stuff', {
+      url: '/stuff',
+      component: 'stuffComponent',
+      resolve: {
+        // resolve maps the `MyService` promise response
+        // Object across to `stuff` property, making it
+        // available as a binding inside the .component()
+        stuff: MyService => MyService.getSomething()
+      }
+    });
+};
+angular
+  .module('app')
+  .config(config)
+  .component('stuffComponent', stuffComponent);
+```
 
 ### other
 
