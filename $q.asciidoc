@@ -1,3 +1,27 @@
+### service
+
+```
+function MyService($q) {
+  return {
+    getSomething() {
+      return $q((resolve, reject) => {
+        if (/* some async task is all good */) {
+          resolve('Success!');
+        } else {
+          reject('Oops... something went wrong');
+        }
+      });
+    }
+  };
+}
+
+angular
+  .module('app')
+  .service('MyService', MyService);
+```
+
+### other
+
 ```
 // for the purpose of this example let's assume that variables `$q` and `okToGreet`
 // are available in the current lexical scope (they could have been injected or passed in).
