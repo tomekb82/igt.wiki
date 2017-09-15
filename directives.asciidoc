@@ -12,4 +12,4 @@ app.directive('someDirective', function () {
 });
 ```
 
-- **bindToController**
+- **bindToController** - when set to true in a directive with isolated scope that uses controllerAs, the component’s properties are bound to the controller rather than to the scope.
