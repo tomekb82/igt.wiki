@@ -20,7 +20,7 @@ color: @secondaryColor;
 
 ```
 @boxHeight: 200px;
-@boxWidth: @boxHeight *
+@boxWidth: @boxHeight *2
 
 height: @boxHeight;
 width: @boxWidth;
