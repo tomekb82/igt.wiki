@@ -19,6 +19,23 @@ angular
   .module('app')
   .service('MyService', MyService);
 ```
+
+or
+```
+function MyService($q) {
+  return {
+    getSomething() {
+      let defer = $q.defer();
+      if (/* some async task is all good */) {
+        defer.resolve('Success!');
+      } else {
+        defer.reject('Oops... something went wrong');
+      }
+      return defer.promise;
+    }
+  };
+}
+```
 ### controller
 ```
 const stuffComponent = {
