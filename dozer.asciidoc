@@ -1,0 +1,20 @@
+http://www.baeldung.com/dozer
+```
+<dependency>
+    <groupId>net.sf.dozer</groupId>
+    <artifactId>dozer</artifactId>
+    <version>5.5.1</version>
+</dependency>
+```
+
+```
+@Test
+public void givenSourceAndDestWithDifferentFieldTypes_
+  whenMapsAndAutoConverts_thenCorrect() {
+    Source2 source = new Source2("320", 15.2);
+    Dest2 dest = mapper.map(source, Dest2.class);
+ 
+    assertEquals(dest.getId(), 320);
+    assertEquals(dest.getPoints(), 15);
+}
+```
