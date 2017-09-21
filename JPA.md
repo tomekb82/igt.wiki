@@ -79,10 +79,23 @@ sa **3 poziomy Cache'a w hibernate**
 
 - **L1** - sesyjny(EntityManager cache/Session cache), cache transakcyjny(działa per transakcja)
 
+problem z flushe'em
+
 zrzucany do bazy danych tylko gdy wykonamy flush() tego cache'a
 
 dostepne **4 flash modes** w hibernate: manual, commit, auto, always
 
 - **L2** - działa na poziomie kontekstu persystencji
 
+problem z klastrowaniem: jezeli klastry nie moga gadac i wymieniac ze soba infomacji, dzialania rozproszonym cache'em 
+
 - **QueryCache** - cacheuje zapytanie z parametrami, zwraca liste id'ków encji (wymaga L2)
+
+
+### HQL injection
+
+- należy używać bindingParmater i setParameter bo i tak daj sie wtrzykiwac 
+
+```
+String hqlQuery = "SELECT p from Product p where p.category = '" + cat + "'";
+```
