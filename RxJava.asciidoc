@@ -31,3 +31,11 @@ obs1.mergeWith(obs2)
 
 obs1.zipWith(obs2, (Obj1 o1, Ob2 o2) -> o1 + ":" + o2);
 ```
+
+### Wątki
+
+- zalecany sposób tworzenia wątków
+
+```
+Schedulers.from(Executors.newFixedThreadPool(10));
+```
