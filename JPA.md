@@ -23,3 +23,19 @@
 ### Lazy Loading
 
 - dotyczy kolekcji oraz Blob
+
+### Problem N+1
+
+- np. pobiera użytkowników ich adresy (n+1) dla relacji @OneToMany (user -> addresses)
+
+- rozwiązania problemy n+1: 
+
+1. batchowanie (n+1)/10
+```
+@OneToMany
+@BatchSize(size = 10)
+```
+2. joiny
+``
+select disctinct u from User u JOIN FETCH u.addresses
+```
