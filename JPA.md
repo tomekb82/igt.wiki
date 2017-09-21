@@ -30,13 +30,16 @@
 
 - rozwiązania problemy n+1: 
 
-*1. batchowanie (n+1)/10*
+**1. batchowanie (n+1)/10**
+
 ```
 @OneToMany
 @BatchSize(size = 10)
 ```
-*2. joiny*
-``
+
+**2. joiny**
+
+``'
 select disctinct u from User u JOIN FETCH u.addresses
 ```
 
