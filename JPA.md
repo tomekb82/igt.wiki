@@ -75,14 +75,14 @@ public boolean equals(Object that){
 
 ### Caching
 
-sa 3 poziomy Cache'a w hibernate
+sa **3 poziomy Cache'a w hibernate**
 
-- L1 - sesyjny(EntityManager cache/Session cache), cache transakcyjny(działa per transakcja)
+- **L1** - sesyjny(EntityManager cache/Session cache), cache transakcyjny(działa per transakcja)
 
 zrzucany do bazy danych tylko gdy wykonamy flush() tego cache'a
 
 dostepne **4 flash modes** w hibernate: manual, commit, auto, always
 
-- L2 - działa na poziomie kontekstu persystencji
+- **L2** - działa na poziomie kontekstu persystencji
 
-- QueryCache - cacheuje zapytanie z parametrami, zwraca liste id'ków encji (wymaga L2)
+- **QueryCache** - cacheuje zapytanie z parametrami, zwraca liste id'ków encji (wymaga L2)
