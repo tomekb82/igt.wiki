@@ -72,6 +72,8 @@ public boolean equals(Object that){
 
 }
 ```
+- nie używać pola uuid jako @Id
+
 
 ### Caching
 
