@@ -39,7 +39,7 @@
 
 **2. joiny**
 
-``'
+```
 select disctinct u from User u JOIN FETCH u.addresses
 ```
 
@@ -53,4 +53,4 @@ select disctinct u from User u JOIN FETCH u.addresses
 
 ### Optimistic Locking
 
-- 
+- @Version
