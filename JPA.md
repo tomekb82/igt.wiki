@@ -94,8 +94,21 @@ problem z klastrowaniem: jezeli klastry nie moga gadac i wymieniac ze soba infom
 
 ### HQL injection
 
-- należy używać bindingParmater i setParameter bo i tak daj sie wtrzykiwac 
+- należy bindować parametry - używać bindingParmater i setParameter bo i tak daje sie wtrzykiwac 
 
 ```
 String hqlQuery = "SELECT p from Product p where p.category = '" + cat + "'";
 ```
+
+### DynamicUpdates - dynamiczne updaty
+
+- wysyłac zapytaniami tylko to co się zmieniło
+
+```
+@DynamicUpdate - nieaktualizuj jezeli jakies duze kolekcje sie nie zmieniaja w ogole
+
+@DynamicInsert - nie pojdzie do bazy to co jest nullami
+```
+
+
+
