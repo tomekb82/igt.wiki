@@ -7,3 +7,10 @@
 - Kestral - w Scala
 - Apache Qpid
 - Microsoft Azure Service Bus
+
+
+### API JMS
+
+- Connection
+- Session
+- MessageProducer, Message, MessageConsumer
