@@ -54,3 +54,21 @@ select disctinct u from User u JOIN FETCH u.addresses
 ### Optimistic Locking
 
 - @Version
+
+### Identity - equals(), hasCode()
+
+- jeżeli id nie przypisujemy ręcznie (a w 99% tak nie robimy) to trzeba funkcje oprzec na losowym uuid:
+
+```
+private String uuid = UUID.randomUUID().toString();
+
+public int hashCode(){
+   return Objects.hash(uuid);
+}
+
+public boolean equals(Object that){
+  return this == that || that instanceof BaseEntity
+         && Objects.equals(uuid, ((BaseEntity) that).uuid);
+
+}
+```
