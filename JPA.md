@@ -5,3 +5,20 @@
 ```
 @OneToOne(mappedBy="address")
 ```
+
+
+### @OneToMany
+
+- Hibernate domyślnie tworzy tabelę pośredniczącą jezeli nie dodamy @JoinColumn
+```
+@OneToMany
+@JoinColumn(name = 'customer_id')
+```
+
+### @ManyToMany
+
+- Hibernate domyślnie tworzy dwie tabele łączące - należy dodać właściciela relacji(mappedBy)
+
+
+### Lazy Loading
+
