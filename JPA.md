@@ -72,3 +72,6 @@ public boolean equals(Object that){
 
 }
 ```
+
+### Caching
+
