@@ -9,7 +9,7 @@ final CompletableFuture<String> futInt = fut
 ### Observable
 
 ```
-final Observable<String> obs = Observable.just("42");
+final Observable<String> obs = Observable.just("42"); // strumien natychmiastowy
 
 obs.subsrcribe(System.out::println);
 ```
@@ -20,4 +20,14 @@ obs.subsrcribe(System.out::println);
 Observable.fromCallable(() -> jakasMetoda());
 
 obiekt.jakasMetoda().subscribe(...);
+```
+
+- metody na Observable
+
+```
+timeout
+
+obs1.mergeWith(obs2)
+
+obs1.zipWith(obs2, (Obj1 o1, Ob2 o2) -> o1 + ":" + o2);
 ```
