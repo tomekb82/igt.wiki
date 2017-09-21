@@ -22,3 +22,4 @@
 
 ### Lazy Loading
 
+- dotyczy kolekcji oraz Blob
