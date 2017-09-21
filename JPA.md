@@ -39,3 +39,15 @@
 ``
 select disctinct u from User u JOIN FETCH u.addresses
 ```
+
+### Problem z save
+
+- z powodów wydajnościowych lepiej używać persist do dodawania nowych elementów (nie trzeba robić dodatkowego sprawdzenia (SELECT) co robi merge czy obiekt juz istnieje)
+
+- persist() - encja przekazana do metody persist jest zwracana jako encja **zarządzalna**, to co przekazalismy staje sie zarzadzane (nic nie zwraca)
+
+- merge() - encja przekazana do metody mergejest zwracany **obiekt nie jest encją**, zwraca kopie
+
+### Optimistic Locking
+
+- 
