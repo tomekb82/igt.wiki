@@ -1,0 +1,8 @@
+### CompletableFuture
+
+- analogia z java jdk
+```
+final CompletableFuture<String> fut = new CompletableFuture.completedFuture("42");
+final CompletableFuture<String> futInt = fut
+                                   .thenApply((String s) -> s.length+1);
+```
