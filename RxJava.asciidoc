@@ -6,3 +6,18 @@ final CompletableFuture<String> fut = new CompletableFuture.completedFuture("42"
 final CompletableFuture<String> futInt = fut
                                    .thenApply((String s) -> s.length+1);
 ```
+### Observable
+
+```
+final Observable<String> obs = Observable.just("42");
+
+obs.subsrcribe(System.out::println);
+```
+
+- konwersja do observable
+
+```
+Observable.fromCallable(() -> jakasMetoda());
+
+obiekt.jakasMetoda().subscribe(...);
+```
