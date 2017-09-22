@@ -86,7 +86,7 @@ new ThreadPollExectutor(10,10, 0L,Timeoutunit.MILLISECONDS,new LinkedBlockingQue
 
 ### Reactive Camel
 
-- reaktywna nakladka na Camel'a
+- reaktywna nakladka na Camel'a - duzo prosciej niz z uzyciem RxJava
 
 ```
 final DefaultCamelContext camelCtx = new DefaultCamelContext ();
@@ -96,4 +96,18 @@ final Observable<Message> obs = new ReactiveCamel(camelCtx)
 obs
   .toBlocking()
   .subscribe(this::print);
+```
+
+- podłączenie do brokera kolejki JMS
+
+```
+final DefaultCamelContext camelCtx = new DefaultCamelContext ();
+new ReactiveCamel(camelCtx)
+  .toObservable("activemq:queue:wjug")
+//.toObservable("gmail:user@password")
+//.toObservable("ftp:192.168.0.170/foo/bar")
+  .map(Message::getBody)
+  .toBlocking()
+  .subscribe(this::print);
+
 ```
