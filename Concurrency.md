@@ -1,6 +1,8 @@
 ### Thread Pool
 
-{code}
+http://www.nurkiewicz.com/2014/11/executorservice-10-tips-and-tricks.html
+
+```
 ExecutorService executorService = Executors.newFixedThreadPool(10);
 
 for(int i=0; i<10;i++){
@@ -11,4 +13,5 @@ for(int i=0; i<10;i++){
 }
 executorService .shutdown();// musimy to zamknac
 
-{code}
+```
+
