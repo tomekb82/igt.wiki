@@ -16,7 +16,7 @@ Na stercie przechowywane są:
 - dynamicznie tworzone struktury danych;
 - dynamicznie przydzielane obszary pamięci;
 
-### Thread Pool
+### Thread Pool, ExecutorService 
 
 http://www.nurkiewicz.com/2014/11/executorservice-10-tips-and-tricks.html
 
@@ -33,6 +33,9 @@ executorService .shutdown();// musimy to zamknac
 
 ```
 
+### CompletableFuture
+
+http://www.nurkiewicz.com/2013/05/java-8-definitive-guide-to.html
 
 ### Zapisy atomowe
 
