@@ -94,4 +94,22 @@ public class MyRunnable implements Runnable {
 ```
 
 
+### Lock - definiowanie sekcji krytycznych
+
+- lepsze niz synchonized()
+
+- pozwala uniknac deadlockow - poprzed podanie timeouto wyjscia z lock'a
+
+```
+Lock lock;
+
+public void metoda(){
+try{
+  lock.tryLock(30, TimeUnit.SECONDS);
+  // todo
+  lock.unlock();
+}finally{
+  lock.unlock();
+}
+```
 
