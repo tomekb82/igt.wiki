@@ -25,6 +25,7 @@ long newValue = 234;
 atomicLong .compareAndSet(expectedValue ,newValue )
 ```
 
+- przykład wielowatkowej zmiany zmiennej
 ```
 public class AtomicCounter {
 
