@@ -15,3 +15,15 @@ executorService .shutdown();// musimy to zamknac
 
 ```
 
+
+### zapisy atomowe
+
+```
+AtomicLong atomicLong = new AtomicLong(123);
+long expectedValue = 123;
+long newValue = 234;
+atomicLong .compareAndSet(expectedValue ,newValue )
+```
+
+
+
