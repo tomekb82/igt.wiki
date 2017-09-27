@@ -113,3 +113,29 @@ try{
 }
 ```
 
+### Stamped Lock
+
+- zalacane locki
+
+```
+private final StampedLock lock = new StampedLock ();
+
+...
+lock.writeLock();
+lock.unlockWrite();
+
+lock.readLock();
+lock.unlockRead();
+
+```
+
+- pozwala optymistycznie sie lockowac
+
+```
+long stamp = lock.tryOprimisticRead();
+
+if(lock.validate(stamp)){
+//do sth
+}
+
+```
