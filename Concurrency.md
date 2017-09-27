@@ -129,13 +129,26 @@ lock.unlockRead();
 
 ```
 
-- pozwala optymistycznie sie lockowac
+- pozwala optymistycznie sie lockowac - im wiecej odczytów do zapisu to warto uzywac lockingu
 
 ```
-long stamp = lock.tryOprimisticRead();
+long stamp = lock.tryOptimisticRead();
 
 if(lock.validate(stamp)){
 //do sth
 }
+
+```
+
+### CopyOnWriteArrayList
+
+- wiele odczytów efektywnych, mało zapisów - gotowa implementacja do uzycia (bez StampedLockow z optimistic lockiem)
+
+### Adders and accumulators
+
+- bezpieczny wielowatkowy sposob z Java8
+
+```
+LongAdder counter = new LongAdder()
 
 ```
