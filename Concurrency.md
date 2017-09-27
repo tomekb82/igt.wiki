@@ -34,7 +34,7 @@ executorService .shutdown();// musimy to zamknac
 ```
 
 
-### zapisy atomowe
+### Zapisy atomowe
 
 ```
 AtomicLong atomicLong = new AtomicLong(123);
