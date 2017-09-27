@@ -1,3 +1,21 @@
+### Stos
+
+o obszar pamięci w przestrzeni adresowej programu wykorzystywany do specyficznych celów.
+Stos obsługiwany jest w sposób automatyczny, obsługa ta nie wymaga ingerencji programisty.
+
+- zmienne lokalne
+- argumenty wywołania funkcji
+- wartosci zwracane przez funkcje
+- adres wywolania funkcji
+
+### Sterta 
+
+Sterta (ang. heap)- to obszar pamięci udostępniany przez system operacyjny wszystkim działającym programom (procesom).
+
+Na stercie przechowywane są:
+- dynamicznie tworzone struktury danych;
+- dynamicznie przydzielane obszary pamięci;
+
 ### Thread Pool
 
 http://www.nurkiewicz.com/2014/11/executorservice-10-tips-and-tricks.html
