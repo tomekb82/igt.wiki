@@ -68,7 +68,30 @@ public class AtomicCounter {
 
 ```
 
+### ThreadLocal
 
+- zmienne dostępne tylko dla wątku, dla kazdego watku bedzie on przepisana, kazdy watek bedzie mial sowja wartosc
+
+- należy pamietac aby zmienne ThreadLocal'owe zamykac bo beda wycieki pamieci
+
+```
+public class MyRunnable implements Runnable {
+
+    private ThreadLocal<Integer> threadLocal = new InheritableThreadLocal<>();
+
+    @Override
+    public void run() {
+        threadLocal.set((int) (Math.random()*1000));
+
+        try{
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        System.out.println(threadLocal.get());
+    }
+}
+```
 
 
 
