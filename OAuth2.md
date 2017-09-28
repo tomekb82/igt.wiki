@@ -1,3 +1,5 @@
+www: https://developers.google.com/oauthplayground/
+
 ### Przepływy(Flows)
 
 - **Autorization code** - dla aplikacji webowych, użytkownik nie ma dostępu do danych serwera
