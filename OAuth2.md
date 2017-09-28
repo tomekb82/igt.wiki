@@ -11,7 +11,7 @@ www: https://developers.google.com/oauthplayground/
 - Client credentials - aplikacja uwierzytelnia sama siebie, beze udziału użytkownika, rzadko wykorzystywany
 
 
-### Autorization code
+### Autorization code - flow
 
 - grant: użytkownik + aplikacja + konkretne zasoby
 
