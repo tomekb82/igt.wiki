@@ -45,6 +45,8 @@ odpowiedź(JSON) - access token
 ## Implementacja
 
 
+## Testy
 
+- można użyć Postmana wspierajacego OAuth2
 
 
