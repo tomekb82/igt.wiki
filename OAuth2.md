@@ -1,6 +1,6 @@
 www: https://developers.google.com/oauthplayground/
 
-### Przepływy(Flows)
+## Przepływy(Flows)
 
 - **Autorization code** - dla aplikacji webowych, użytkownik nie ma dostępu do danych serwera
 
@@ -11,7 +11,7 @@ www: https://developers.google.com/oauthplayground/
 - Client credentials - aplikacja uwierzytelnia sama siebie, beze udziału użytkownika, rzadko wykorzystywany
 
 
-### Autorization code - flow
+## Autorization code - flow
 
 - grant: użytkownik + aplikacja + konkretne zasoby
 
