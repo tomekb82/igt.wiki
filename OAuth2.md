@@ -15,8 +15,27 @@ www: https://developers.google.com/oauthplayground/
 
 - grant: użytkownik + aplikacja + konkretne zasoby
 
-1. Request grant code
+#### Request grant code
 
-2. Exchange grant for token, get token
+- komunikacja w przeglądarce między aplikacją kliencką i użytkownikiem
 
-3. Request resource
+żądanie: client_id, redirect_id, scope(jakie zasoby), state(dla xsrf)
+
+odpowiedź: grant
+
+#### Exchange grant for token, get token
+
+- komunikacja między apliakcją klientem a serwerem autoryzacji
+
+aplikacja uwierzytelnia sama siebie
+
+żądania: code, client_id, redirect_id
+
+odpowiedź(JSON) - access token
+
+#### Request resource
+
+- użycie konkretnych resource'ów
+
+żądania: w polu Authorization przekazujemy access_token
+
