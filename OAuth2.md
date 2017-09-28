@@ -41,3 +41,10 @@ odpowiedź(JSON) - access token
 
 żądania: w polu Authorization przekazujemy access_token
 
+
+## Implementacja
+
+
+
+
+
