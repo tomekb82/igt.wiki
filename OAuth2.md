@@ -1,1 +1,9 @@
-e
+### Przepływy
+
+- **Autorization code** - dla aplikacji webowych, użytkownik nie ma dostępu do danych serwera
+
+- Implicit - nie możemy zagwarantować, że hasło nie wycieknie (aplikacja js, mobilne)
+
+- Resource owner password credentials - uwierzytelnienie użytkownika odbywa się przez logowanie użytkownika w aplikacji, rzadko wykorzystywany
+
+- Client credentials - aplikacja uwierzytelnia sama siebie, beze udziału użytkownika, rzadko wykorzystywany
