@@ -6,7 +6,7 @@ www: https://developers.google.com/oauthplayground/
 
 - Implicit - nie możemy zagwarantować, że hasło nie wycieknie (aplikacja js, mobilne)
 
-- Resource owner password credentials - uwierzytelnienie użytkownika odbywa się przez logowanie użytkownika w aplikacji, rzadko wykorzystywany
+- Resource owner password credentials - uwierzytelnienie użytkownika odbywa się przez logowanie użytkownika w aplikacji, rzadko wykorzystywany - po podaniu login+haslo dostajemy od razu token(bez grantow)
 
 - Client credentials - aplikacja uwierzytelnia sama siebie, beze udziału użytkownika, rzadko wykorzystywany
 
