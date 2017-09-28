@@ -15,7 +15,9 @@ www: https://developers.google.com/oauthplayground/
 
 - grant: użytkownik + aplikacja + konkretne zasoby
 
-#### Request grant code
+3 kroki: 
+
+#### 1.Request grant code
 
 - komunikacja w przeglądarce między aplikacją kliencką i użytkownikiem
 
@@ -23,7 +25,7 @@ www: https://developers.google.com/oauthplayground/
 
 odpowiedź: grant
 
-#### Exchange grant for token, get token
+#### 2. Exchange grant for token, get token
 
 - komunikacja między apliakcją klientem a serwerem autoryzacji
 
@@ -33,7 +35,7 @@ aplikacja uwierzytelnia sama siebie
 
 odpowiedź(JSON) - access token
 
-#### Request resource
+#### 3. Request resource
 
 - użycie konkretnych resource'ów
 
