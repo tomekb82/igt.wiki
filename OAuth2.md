@@ -50,3 +50,10 @@ odpowiedź(JSON) - access token
 - można użyć Postmana wspierajacego OAuth2
 
 
+## OpenId Connect
+
+JWT - format do wymiany danych(claims) - stwierdzenia na temat użytkownika (nazwa,uprawnienia), format do wymiany danych
+
+token JWT: base64 z nagłowka
+
+access_token rozszerzony do id_token
