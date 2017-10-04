@@ -1,3 +1,6 @@
+
+https://www.youtube.com/watch?v=7mUX_hL-0ns
+
 ## digest cycle
 
 - user actions(ng-click, ng-model)
