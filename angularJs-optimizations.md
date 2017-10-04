@@ -1,4 +1,4 @@
-### digest cycle
+## digest cycle
 
 - user actions(ng-click, ng-model)
 
@@ -10,7 +10,7 @@ $ promises esolvance
 
 $http resolvance
 
-### watchers
+## watchers
 
 {{}} bindings
 
@@ -25,11 +25,16 @@ filters
 - $scope.$watchCollection('someList, function(){}); - sprawdza tylko glowny poziom
 
 - less watches
+user ng-keyup='somemethod'
 
+- pametaj o konczeniu watcherow w 
 
-- use
+$scope.$on('$destroy', function(){
+   //clean up
 
-### ng-repeat
+});
+
+## ng-repeat
 
 - use track by
 
@@ -38,15 +43,26 @@ ng-repeat= 'word in book' track by word.key
 - ng-bind-html zamiast ng-repeat w liscie
 
 
-### filters
+## filters
 
 - user] filter i controllers not in htmls
 
-### one time binding
+## one time binding
 
 - execute at one, not updated
 
 {{::$ctrl.title}}
 
 ng-repeat = 'page in ::$crl.pages'
+
+## $digest vs $apply
+
+$digest - runs from rot scope
+
+$apply - starts form current scope
+
+
+## kompilacja bez debugu
+
+$compilerProvider.debugInfoEnabled(false);
 
