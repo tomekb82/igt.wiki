@@ -1,9 +1,9 @@
 $0 - alias na DOM
 
-angular.element($0).controller('psClaimTicketsAdd')
+angular.element($0).controller('myCtrl') - bez 'Controller'
 
 
-s.claimTicketForm.fields['ticketId'].ngModelCtrl.$validate()
+s.myForm.fields['objId'].ngModelCtrl.$validate()
 
 IDEA:
 debugger;
